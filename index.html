@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jafar & Fitri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Simonetta:ital,wght@0,400;0,900;1,400;1,900&display=swap" rel="stylesheet">
+<meta property="og:title" content="The Wedding of Jafar & Fitri" />
+<meta property="og:description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami." />
+<meta property="og:image" content="https://github.com/haifiiart/Jafar-Fitri.git/thumbnail.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:url" content="https://github.com/haifiiart/Jafar-Fitri.git/thumbnail.jpg" />
+<meta property="og:type" content="website" />
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Simonetta';
+  color:#C0660D; /* semua text hitam */
+}
+
+body{
+  background:#FFEEDD;
+  overflow:hidden;
+}
+
+/* COVER */
+.cover{
+  position:fixed;
+  inset:0;
+  background:url('cover.jpg') center/cover no-repeat;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:20px;
+  padding-bottom:10vh;
+}
+
+/* CONTENT */
+.content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+
+/* TEXT */
+.to{
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+.sub{
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.guest{
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+/* BUTTON */
+.btn{
+  background:#BD671C;
+  color:#FFEEDD;
+  padding:10px 24px;
+  border-radius:150px;
+  font-size:18px;
+  font-weight:500;
+  cursor:pointer;
+  display:inline-block;
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  width:42px;
+  height:42px;
+  background:rgba(255,255,255,.9);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:10;
+}
+
+.music-btn img{
+  width:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="content">
+    <div class="to">Yth, Bpk/Ibu/Saudara/i</div>
+    <div class="guest" id="guestName">Nama Tamu</div>
+    <div class="btn" id="openBtn">Buka Undangan</div>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" id="musicBtn" style="display:none;">
+  <img id="musicIcon"
+    src="https://cdn-icons-png.flaticon.com/512/727/727245.png">
+</div>
+
+<script>
+// ======================
+// AMBIL NAMA TAMU ?to=
+// ======================
+const params = new URLSearchParams(window.location.search);
+const guest = params.get("to");
+if(guest){
+  document.getElementById("guestName").innerText =
+    decodeURIComponent(guest.replace(/\+/g," "));
+}
+
+// ======================
+// MUSIC CONTROL
+// ======================
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const icon = document.getElementById("musicIcon");
+
+let isPlaying = false;
+
+function playMusic(){
+  music.play();
+  isPlaying = true;
+  musicBtn.style.display = "flex";
+}
+
+musicBtn.addEventListener("click",()=>{
+  if(isPlaying){
+    music.pause();
+    icon.src="https://cdn-icons-png.flaticon.com/512/727/727240.png";
+  }else{
+    music.play();
+    icon.src="https://cdn-icons-png.flaticon.com/512/727/727245.png";
+  }
+  isPlaying = !isPlaying;
+});
+
+// ======================
+// OPEN LINK
+// ======================
+document.getElementById("openBtn").addEventListener("click",()=>{
+  playMusic();
+
+  setTimeout(()=>{
+    window.open(
+      "https://tuatara-yvhym0.my.canva.site/wedding-jafar-fitri",
+      "_blank"
+    );
+  }, 300);
+});
+</script>
+
+</body>
+</html>
